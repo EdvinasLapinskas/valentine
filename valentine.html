@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+
+<style>
+body {
+font-family: Arial, sans-serif;
+text-align: center;
+background-color: #ffe6eb;
+margin-top: 100px;
+height: 100vh;
+position: relative;
+}
+
+
+h1 {
+color: #d6336c;
+}
+
+
+button {
+padding: 15px 30px;
+font-size: 18px;
+border: none;
+border-radius: 25px;
+cursor: pointer;
+margin: 10px;
+transition: transform 0.2s ease;
+}
+
+
+button:hover {
+transform: scale(1.1);
+}
+
+
+.yes {
+background-color: #28a745;
+color: white;
+}
+
+
+.no {
+background-color: #dc3545;
+color: white;
+position: relative;
+}
+
+
+#result {
+margin-top: 30px;
+font-size: 22px;
+font-weight: bold;
+color: #333;
+}
+</style>
+</head>
+
+
+<body>
+
+
+<h1>Ar būsi mano Valentine? 💖</h1>
+
+
+<button class="yes" onclick="answerYes()">TAIP</button>
+<button class="no" id="noBtn" onclick="answerNo()">NE</button>
+
+
+<div id="result"></div>
+
+
+<script>
+function answerYes() {
+document.getElementById("result").innerHTML =
+"Yaaaaaaaaaay būsi mano Potatoja ! ❤️";
+}
+
+
+const noMessages = [
+"Paspaudei ne tą mygtuką! 😈",
+"Sustok! Juk sakau ne tą paspaudei!",
+"Ei! 👀",
+"Būsi mano!",
+"Potatojaaaa!!!!!!!!!!!! 🥔❤️"
+];
+
+
+let messageIndex = 0;
+
+
+function answerNo() {
+const btn = document.getElementById("noBtn");
+const result = document.getElementById("result");
+
+
+result.innerHTML = noMessages[messageIndex];
+messageIndex = (messageIndex + 1) % noMessages.length;
+
+
+btn.style.position = "absolute";
+
+
+const maxX = window.innerWidth - btn.offsetWidth - 20;
+const maxY = window.innerHeight - btn.offsetHeight - 20;
+
+
+const randomX = Math.random() * maxX;
+const randomY = Math.random() * maxY;
+
+
+btn.style.left = randomX + "px";
+btn.style.top = randomY + "px";
+}
+</script>
+
+
+</body>
+</html>
